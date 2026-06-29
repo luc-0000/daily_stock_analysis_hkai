@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-06-30T01:12:56.281857+08:00",
+  "watchlist_size": 3,
+  "analyses": [
+    {
+      "stock_code": "02318.HK",
+      "stock_name": "",
+      "score": 50,
+      "signal": "HOLD",
+      "reason": "分析失败: APITimeoutError"
+    },
+    {
+      "stock_code": "00388.HK",
+      "stock_name": "",
+      "score": 50,
+      "signal": "HOLD",
+      "reason": "分析失败: APITimeoutError"
+    },
+    {
+      "stock_code": "00700.HK",
+      "stock_name": "",
+      "score": 50,
+      "signal": "HOLD",
+      "reason": "分析失败: APITimeoutError"
+    }
+  ],
+  "plan": {
+    "buy": [],
+    "sell": [],
+    "skip_reason": "无候选达到买入阈值"
+  },
+  "executions": [],
+  "summary": {
+    "analyzed": 3,
+    "buy_count": 0,
+    "sell_count": 0,
+    "buys_executed": 0,
+    "sells_executed": 0,
+    "buys_failed": 0,
+    "sells_failed": 0,
+    "skip_reason": "无候选达到买入阈值"
+  }
+}

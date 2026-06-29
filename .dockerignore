@@ -1,4 +1,7 @@
-# 忽略 Python 缓存
+# HK.AI throwaway — remove after 2026-08-01
+# Keep image lean — only ship runtime Python + strategies YAMLs.
+
+# Python caches
 __pycache__/
 *.py[cod]
 *$py.class
@@ -9,45 +12,56 @@ __pycache__/
 .coverage
 htmlcov/
 
-# 忽略虚拟环境
+# Local envs / venvs
 venv/
 .venv/
 env/
 .env
 .env.*
 !.env.example
-.env.local
 
-# 忽略 IDE
+# IDE / editor
 .idea/
 .vscode/
 *.swp
 *.swo
 
-# 忽略本地仓库、CI 元数据和运行产物
+# Repo metadata
 .git/
 .github/
-.claude/reviews/
+.claude/
+.gitattributes
+.gitignore
+
+# Local runtime artifacts (pod writes fresh ones)
 data/
+log/
 logs/
 reports/
 *.log
+reports.json
 
-# 忽略测试和文档
+# Tests / docs not needed at runtime
 tests/
 test_*.py
 *_test.py
 docs/
+
+# Old server / webui / data_provider dirs (deleted but in case they come back via merge)
+api/
+apps/
+bot/
+data_provider/
+src/
+templates/
+docker/
+server.py
+webui.py
+
+# Misc
 *.md
 !README.md
-
-# 忽略不参与 Docker 镜像构建的前端/桌面端产物
-apps/dsa-desktop/
-node_modules/
-dist/
-build/
-coverage/
-apps/dsa-web/node_modules/
-apps/dsa-web/dist/
-apps/dsa-web/build/
-apps/dsa-web/coverage/
+!strategies/README.md
+LICENSE
+setup.cfg
+pyproject.toml
