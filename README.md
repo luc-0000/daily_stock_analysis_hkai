@@ -83,25 +83,68 @@ Phase 6: Report
 
 ## Watchlist Configuration
 
-**Where to define the watchlist**: `WATCHLIST` env var (comma-separated HK stock codes).
+The agent supports **two watchlist modes** — pick one by setting (or not setting)
+the `WATCHLIST` env var. No code changes needed.
+
+### Mode A: LLM auto-pick each run (`WATCHLIST` unset)
+
+Default behavior. Every run:
+
+1. Calls `list_selectable_stocks` to fetch the competition universe
+2. Always includes your current holdings (so they get re-evaluated for sell signals)
+3. LLM picks the remaining slots (up to `WATCHLIST_SIZE=15` total) based on
+   stock name + sector diversity
 
 ```bash
-# Local dev (.env file)
-WATCHLIST=00700.HK,02318.HK,00388.HK,09988.HK,03690.HK
+# .env — leave WATCHLIST unset
+HKAI_MCP_TOKEN=...
+OPENAI_API_KEY=...
+# (no WATCHLIST line)
+```
 
-# Or as a shell env var before running
+**Pros**: adapts to market shifts, no manual tuning.
+**Cons**: targets may change day-to-day, harder to track per-stock score trends.
+**Cost**: +1 LLM call (the picker) + 1 `list_selectable_stocks` MCP call per run.
+
+### Mode B: User-defined watchlist (`WATCHLIST` set)
+
+You hard-code the list. Agent analyzes exactly those stocks every run.
+
+```bash
+# .env — 15 HK codes, comma-separated
+WATCHLIST=00700.HK,02318.HK,00388.HK,09988.HK,03690.HK,00762.HK,00883.HK,00005.HK,01038.HK,00386.HK,00688.HK,01810.HK,00001.HK,01766.HK,0941.HK
+```
+
+```bash
+# Or inline before running
 WATCHLIST=00700.HK,02318.HK python main.py
 ```
 
-**Behavior**:
-- `WATCHLIST` **set** → agent uses exactly these codes (held positions are NOT
-  added automatically — list exactly what you want analyzed)
-- `WATCHLIST` **unset** → agent calls `list_selectable_stocks`, includes all
-  current holdings, then LLM picks the remaining slots up to 15 total
+**Pros**: stable targets, easy to track score trends across days, no extra LLM call.
+**Cons**: doesn't adapt if you ignore it for weeks.
+**Note**: in this mode, held positions are NOT auto-added — list everything you
+want analyzed (including current holdings if you want sell signals on them).
+
+### Comparison
+
+| | Mode A (auto-pick) | Mode B (user-defined) |
+|---|---|---|
+| Watchlist stability | changes each run | fixed |
+| Holdings included | automatically | only if you list them |
+| LLM calls per run | N+1 | N |
+| `list_selectable_stocks` call | required | optional (name lookup only) |
+| Best for | "find today's strongest" | "track my focus list" |
+
+### Invalid codes
 
 Codes not in the platform's `list_selectable_stocks` response are still sent
-to MCP for analysis — `get_stock_kline` / `get_quote_by_symbols` will fail for
-them, scoring fallback (50/HOLD). Use codes that the competition recognizes.
+to MCP — `get_stock_kline` / `get_quote_by_symbols` will fail for them,
+scoring fallback (50/HOLD). Use codes the competition recognizes.
+
+### Recommendation
+
+- **First run**: use Mode A — see what the LLM picks, learn the universe.
+- **Steady state**: switch to Mode B with the codes you want to track daily.
 
 ## Local Dev
 
