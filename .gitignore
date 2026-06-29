@@ -58,6 +58,9 @@ env/
 **/.llm_usage_hmac_secret
 logs/
 reports/
+log/
+reports.json
+*.log
 *.db
 *.sqlite
 *.sqlite3
