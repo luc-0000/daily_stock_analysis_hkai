@@ -166,3 +166,7 @@ hard kill (`active_deadline_seconds=1800`). No HTTP server.
 
 Estimated runtime: 15 stocks / 3 concurrent × ~30s LLM per stock ≈ 3 min
 analysis + ~30s pre-flight/execute = ~4 min total (well within 30 min cap).
+
+## 出处
+
+本项目 fork 自 [ZhuLinsen/daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis)，原项目采用 MIT 协议。
